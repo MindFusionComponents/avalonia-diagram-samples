@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MindFusion.Diagramming.Avalonia.Samples.CS.Demo</RootNamespace>
+    <AssemblyName>Demo</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+    <PackageReference Include="MindFusion.Diagramming.Avalonia" Version="0.9.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="**\*.cs" />
+    <Compile Include="App.axaml.cs" />
+    <Compile Include="MainWindow.axaml.cs" />
+    <Compile Include="Program.cs" />
+    <AvaloniaXaml Remove="**\*.xaml" />
+    <AvaloniaXaml Remove="**\*.axaml" />
+    <AvaloniaXaml Include="App.axaml" />
+    <AvaloniaXaml Include="MainWindow.axaml" />
+    <EmbeddedResource Remove="Properties\Resources.resx" />
+    <EmbeddedResource Remove="Resource.resx" />
+    <AvaloniaResource Include="App.ico" />
+    <Content Include="Files\**\*" Exclude="Files\**\*.dll;Files\**\*.exe;Files\**\*.pdb" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

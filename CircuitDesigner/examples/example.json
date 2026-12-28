@@ -1,0 +1,128 @@
+{
+  "Components": [
+    {
+      "UniqueId": 2,
+      "ClassName": "Battery",
+      "X": 226,
+      "Y": 150,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 0,
+      "CustomProperties": [
+        9
+      ]
+    },
+    {
+      "UniqueId": 3,
+      "ClassName": "Resistor",
+      "X": 290,
+      "Y": 106,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 0,
+      "CustomProperties": [
+        100
+      ]
+    },
+    {
+      "UniqueId": 4,
+      "ClassName": "Transistor",
+      "X": 226,
+      "Y": 58,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 0,
+      "CustomProperties": [
+        25,
+        0.7,
+        2
+      ]
+    },
+    {
+      "UniqueId": 5,
+      "ClassName": "Resistor",
+      "X": 158,
+      "Y": 110,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 0,
+      "CustomProperties": [
+        100
+      ]
+    },
+    {
+      "UniqueId": 6,
+      "ClassName": "LightBulb",
+      "X": 102.000046,
+      "Y": 170.00002,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 90,
+      "CustomProperties": [
+        2
+      ]
+    },
+    {
+      "UniqueId": 7,
+      "ClassName": "LED",
+      "X": 102.000015,
+      "Y": 62.000023,
+      "Width": 40,
+      "Height": 40,
+      "RotationAngle": 270,
+      "CustomProperties": [
+        2
+      ]
+    }
+  ],
+  "Links": [
+    {
+      "OriginComponentId": 7,
+      "OriginAnchorIndex": 0,
+      "DestComponentId": 6,
+      "DestAnchorIndex": 0
+    },
+    {
+      "OriginComponentId": 6,
+      "OriginAnchorIndex": 1,
+      "DestComponentId": 2,
+      "DestAnchorIndex": 1
+    },
+    {
+      "OriginComponentId": 5,
+      "OriginAnchorIndex": 1,
+      "DestComponentId": 2,
+      "DestAnchorIndex": 1
+    },
+    {
+      "OriginComponentId": 2,
+      "OriginAnchorIndex": 1,
+      "DestComponentId": 3,
+      "DestAnchorIndex": 1
+    },
+    {
+      "OriginComponentId": 3,
+      "OriginAnchorIndex": 0,
+      "DestComponentId": 4,
+      "DestAnchorIndex": 1
+    },
+    {
+      "OriginComponentId": 4,
+      "OriginAnchorIndex": 2,
+      "DestComponentId": 2,
+      "DestAnchorIndex": 0
+    },
+    {
+      "OriginComponentId": 5,
+      "OriginAnchorIndex": 0,
+      "DestComponentId": 4,
+      "DestAnchorIndex": 0
+    },
+    {
+      "OriginComponentId": 7,
+      "OriginAnchorIndex": 1,
+      "DestComponentId": 4,
+      "DestAnchorIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:diag="clr-namespace:MindFusion.Diagramming.Avalonia;assembly=MindFusion.Diagramming.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="CircuitDesigner.MainWindow"
+        Title="Circuit Designer - Avalonia"
+        Width="1200" Height="800">
+
+    <Grid ColumnDefinitions="220, *, 250">
+
+        <!-- LEFT PANEL: Toolbox & File Actions -->
+        <Border Grid.Column="0" Background="#F5F5F5" BorderBrush="#DDDDDD" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="*, Auto">
+                <!-- MindFusion ItemListView Toolbox -->
+                <DockPanel Grid.Row="0" Margin="10">
+                    <TextBlock DockPanel.Dock="Top" Text="Toolbox" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <diag:ItemListView x:Name="itemListComponents"/>
+                </DockPanel>
+
+                <!-- Bottom File Buttons -->
+                <UniformGrid Grid.Row="1" Columns="3" Margin="10" Height="30">
+                    <Button Name="SaveButton" Content="Save" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                    <Button Name="LoadButton" Content="Load" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                    <Button Name="ClearButton" Content="Clear" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                </UniformGrid>
+            </Grid>
+        </Border>
+
+        <!-- CENTER PANEL: Diagram Canvas -->
+        <Border Grid.Column="1" Background="White" Margin="10" ClipToBounds="True">
+            <diag:DiagramView x:Name="diagramView" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Border>
+
+        <!-- RIGHT PANEL: Properties & Simulation  -->
+        <Border Grid.Column="2" Background="#F5F5F5" BorderBrush="#DDDDDD" BorderThickness="1,0,0,0">
+            <Grid RowDefinitions="*, Auto">
+                <!-- Property Grid Area -->
+                <ScrollViewer Grid.Row="0" Margin="10">
+                    <StackPanel Name="PropertyPanel" Spacing="10">
+                        <TextBlock Text="Properties" FontWeight="Bold"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Simulate Button at the Bottom -->
+                <Button Grid.Row="1" Name="SimulateButton" Content="Simulate"
+                        Height="40" Margin="10"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Background="#2196F3" Foreground="White" FontWeight="Bold"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

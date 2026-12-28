@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:diag="using:MindFusion.Diagramming.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+        Width="1024" Height="768"
+        x:Class="Tutorial4.MainWindow"
+        Title="MindFusion.Diagramming Sample: Tutorial 4">
+
+	<Grid RowDefinitions="*, Auto">
+		
+		<!-- Main Content Area -->
+		<Grid Grid.Row="0" ColumnDefinitions="Auto, *">
+			
+			<!-- Left Panel: Actions and ItemListView -->
+			<StackPanel Grid.Column="0" Orientation="Vertical" Width="180" Background="#f0f0f0" Spacing="5" Margin="5">
+				<Button Name="btnSave" Content="Save" Click="btnSaveClick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="5,5,5,0" />
+				<Button Name="btnLoad" Content="Load" Click="btnLoadClick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="5,0" />
+				<Button Name="btnUndo" Content="Undo" Click="btnUndoClick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="5,0" />
+				<Button Name="btnRedo" Content="Redo" Click="btnRedoClick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="5,0,5,10" />
+
+				<TextBlock Text="Drag nodes from here:" Margin="5,5,5,2" FontWeight="Bold" FontSize="11" />
+				<diag:ItemListView x:Name="itemListView" Height="500" Margin="5" Background="White" BorderBrush="LightGray" BorderThickness="1" />
+			</StackPanel>
+
+			<!-- Right Panel: DiagramView -->
+			<diag:DiagramView x:Name="diagramView" Grid.Column="1" DragDrop.AllowDrop="True" />
+			
+		</Grid>
+
+		<!-- Bottom: Description TextBlock -->
+		<Border Grid.Row="1" BorderThickness="1" BorderBrush="LightGray" Padding="10" Margin="10">
+			<TextBlock TextWrapping="Wrap">
+				This tutorial shows how to define custom node classes, serialize them to XML files, support undo/redo, and drag nodes from a list view.
+			</TextBlock>
+		</Border>
+	</Grid>
+
+</Window>

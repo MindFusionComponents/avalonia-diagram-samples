@@ -1,0 +1,41 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Tutorial4"
+             x:Class="Tutorial4.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+        
+        <Style Selector="local|OrgChartNode">
+            <Setter Property="Template">
+                <DataTemplate DataType="local:OrgChartNode">
+                    <Grid Width="{Binding Bounds.Width}" Height="{Binding Bounds.Height}">
+                        <!-- Background rectangle -->
+                        <Rectangle
+                            Stroke="{Binding Stroke}"
+                            StrokeThickness="{Binding StrokeThickness}"
+                            Fill="{Binding Brush}" />
+
+                        <Grid ColumnDefinitions="80, *">
+                            <!-- Image -->
+                            <Image
+                                Source="{Binding Image}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Stretch="Uniform" />
+
+                            <!-- Text fields -->
+                            <Grid Grid.Column="1" Margin="4,8,0,0" RowDefinitions="Auto, Auto, *">
+                                <TextBlock Grid.Row="0" Text="{Binding Title}" FontWeight="800" FontSize="14" />
+                                <TextBlock Grid.Row="1" Text="{Binding FullName}" Foreground="Blue" FontSize="12" />
+                                <TextBlock Grid.Row="2" Text="{Binding Text}" FontSize="11" TextWrapping="Wrap" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </Setter>
+        </Style>
+    </Application.Styles>
+</Application>

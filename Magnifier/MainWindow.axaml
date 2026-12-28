@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:diag="using:MindFusion.Diagramming.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+        Width="1024" Height="768"
+        x:Class="Magnifier.MainWindow"
+        Title="MindFusion.Diagramming Sample: Magnifier">
+
+	<Window.Resources>
+		<Style x:Key="CustomMagnifier" Selector="diag|Magnifier" x:DataType="diag:Diagram">
+			<Setter Property="Width" Value="{Binding MagnifierWidth}" />
+			<Setter Property="Height" Value="{Binding MagnifierHeight}" />
+			<Setter Property="Background" Value="{Binding BackBrush}" />
+			<Setter Property="Template">
+				<ControlTemplate TargetType="diag:Magnifier">
+					<Grid>
+						<Ellipse x:Name="PART_Background" Fill="{TemplateBinding Background}" />
+						<Ellipse x:Name="PART_Lens" />
+						<diag:DiagramPresenter x:Name="PART_Presenter" IsVisible="False" />
+						<Ellipse Margin="-4">
+							<Ellipse.Fill>
+								<ImageBrush Source="/Glass.png" />
+							</Ellipse.Fill>
+						</Ellipse>
+					</Grid>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+	</Window.Resources>
+
+	<Grid RowDefinitions="*, Auto">
+		
+		<!-- Main Content Area -->
+		<Grid Grid.Row="0" ColumnDefinitions="*, 220">
+			<!-- Left: DiagramView -->
+			<diag:DiagramView x:Name="diagramView" Grid.Column="0" />
+
+			<!-- Right: Controls -->
+			<StackPanel Grid.Column="1" Orientation="Vertical" Margin="10" Spacing="10">
+				
+				<Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="10">
+					<StackPanel Orientation="Vertical" Spacing="4">
+						<TextBlock Text="Enable Magnifier" FontWeight="Bold" Margin="0,0,0,4" />
+						<RadioButton x:Name="radioNever" Content="Never" IsChecked="True" IsCheckedChanged="OnEnableChanged" />
+						<RadioButton x:Name="radioOnRightClick" Content="On right click" IsCheckedChanged="OnEnableChanged" />
+						<RadioButton x:Name="radioOnAlt" Content="On ALT+click" IsCheckedChanged="OnEnableChanged" />
+						<RadioButton x:Name="radioAlways" Content="Always" IsCheckedChanged="OnEnableChanged" />
+					</StackPanel>
+				</Border>
+
+				<Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="10">
+					<StackPanel Orientation="Vertical" Spacing="4">
+						<TextBlock Text="Magnifier Appearance" FontWeight="Bold" Margin="0,0,0,4" />
+						<RadioButton x:Name="radioDefault" Content="Default" IsChecked="True" IsCheckedChanged="OnAppearanceChanged" />
+						<RadioButton x:Name="radioCustom" Content="Custom" IsCheckedChanged="OnAppearanceChanged" />
+					</StackPanel>
+				</Border>
+
+				<StackPanel Spacing="2">
+					<TextBlock Text="Size:" />
+					<Slider x:Name="sliderSize" Minimum="10" Maximum="300" Value="150" ValueChanged="OnSizeValueChanged" />
+				</StackPanel>
+
+				<StackPanel Spacing="2">
+					<TextBlock Text="Zoom factor:" />
+					<Slider x:Name="sliderZoom" Minimum="10" Maximum="300" Value="150" ValueChanged="OnZoomValueChanged" />
+				</StackPanel>
+
+			</StackPanel>
+		</Grid>
+
+		<!-- Bottom: Description TextBlock -->
+		<Border Grid.Row="1" BorderThickness="1" BorderBrush="LightGray" Padding="10" Margin="10">
+			<TextBlock TextWrapping="Wrap">
+				This example demonstrates how to use the diagram Magnifier tool. Use the controls on the right to configure magnifier triggers, appearance, dimensions, and zoom factor.
+			</TextBlock>
+		</Border>
+	</Grid>
+
+</Window>

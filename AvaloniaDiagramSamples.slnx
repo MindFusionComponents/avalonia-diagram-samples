@@ -1,13 +1,17 @@
 <Solution>
   <Project Path="AnchorPoints/AnchorPoints.csproj" />
+  <Project Path="CircuitDesigner/CircuitDesigner.csproj" />
   <Project Path="CloudDesigner/CloudDesigner.csproj" />
   <Project Path="Containers/Containers.csproj" />
   <Project Path="Controls/Controls.csproj" />
+  <Project Path="Demo/Demo.csproj" />
+  <Project Path="ERDiagramApp/ERDiagramApp.csproj" />
   <Project Path="EventLogger/EventLogger.csproj" />
   <Project Path="FractalLayout/FractalLayout.csproj" />
   <Project Path="FreeForm/FreeForm.csproj" />
   <Project Path="Inheritance/Inheritance.csproj" />
   <Project Path="LayeredLayout/LayeredLayout.csproj" />
+  <Project Path="Magnifier/Magnifier.csproj" />
   <Project Path="MinApp/MinApp.csproj" />
   <Project Path="PathFinder/PathFinder.csproj" />
   <Project Path="SequenceDiagram/SequenceDiagram.csproj" />
@@ -18,4 +22,5 @@
   <Project Path="Tutorial1/Tutorial1.csproj" />
   <Project Path="Tutorial2/Tutorial2.csproj" />
   <Project Path="Tutorial3/Tutorial3.csproj" />
+  <Project Path="Tutorial4/Tutorial4.csproj" />
 </Solution>

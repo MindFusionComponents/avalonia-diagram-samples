@@ -1,0 +1,157 @@
+<Window x:Class="MindFusion.Diagramming.Avalonia.Samples.CS.Demo.MainWindow"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:local="using:MindFusion.Diagramming.Avalonia.Samples.CS.Demo"
+	xmlns:d="https://mindfusion.eu/diagramming/avalonia"
+	xmlns:u="clr-namespace:MindFusion.UI.Avalonia;assembly=MindFusion.Common.Avalonia"
+	Title="MindFusion.Diagramming Demo"
+	Width="1240"
+	Height="850"
+	MinWidth="900"
+	MinHeight="600">
+	<Grid RowDefinitions="26,62,*" Background="#FF88AEE0">
+		<Menu Grid.Row="0">
+			<MenuItem Header="_File">
+				<MenuItem Header="_New" Click="NewDiagram_Click" />
+				<MenuItem Header="_Open..." Click="OpenDiagram_Click" />
+				<MenuItem Header="_Save As..." Click="SaveDiagram_Click" />
+				<Separator />
+				<MenuItem Header="_Print..." Click="Print_Click" />
+				<MenuItem Header="Print Pre_view..." Click="PrintPreview_Click" />
+				<Separator />
+				<MenuItem Header="_Exit" Click="Exit_Click" />
+			</MenuItem>
+			<MenuItem Header="_Edit">
+				<MenuItem Header="_Undo" Click="Undo_Click" />
+				<MenuItem Header="_Redo" Click="Redo_Click" />
+				<Separator />
+				<MenuItem Header="Cu_t" Click="Cut_Click" />
+				<MenuItem Header="_Copy" Click="Copy_Click" />
+				<MenuItem Header="_Paste" Click="Paste_Click" />
+			</MenuItem>
+			<MenuItem Header="_Object">
+				<MenuItem Header="_Delete" Click="Delete_Click" />
+				<MenuItem Header="_Group" Click="Group_Click" />
+				<MenuItem Header="_Ungroup" Click="Ungroup_Click" />
+				<MenuItem Header="Unlock _All" Click="UnlockAll_Click" />
+			</MenuItem>
+			<MenuItem Header="_Link">
+				<MenuItem Header="_Route All" Click="RouteAll_Click" />
+			</MenuItem>
+			<MenuItem Header="_View">
+				<MenuItem Name="overviewMenuItem" Header="_Overview" ToggleType="CheckBox"
+					Click="Overview_Click" />
+				<MenuItem Name="rulerMenuItem" Header="_Ruler" ToggleType="CheckBox"
+					IsChecked="True" Click="Ruler_Click" />
+			</MenuItem>
+			<MenuItem Header="_Help">
+				<MenuItem Header="_About" Click="About_Click" />
+			</MenuItem>
+		</Menu>
+
+		<Border Grid.Row="1" Margin="4" Padding="6"
+			BorderBrush="#FFF0F0F0" BorderThickness="0,1,0,0"
+			Background="#FFE7F2FF">
+			<TextBlock Name="infoText" TextWrapping="Wrap" VerticalAlignment="Center"
+				Text="This program demonstrates various MindFusion Diagramming features. Select an example on the left." />
+		</Border>
+
+		<Grid Grid.Row="2" ColumnDefinitions="320,4,*">
+			<Grid Grid.Column="0" RowDefinitions="147,4,162,4,*">
+				<Border Grid.Row="0" Margin="4" Padding="4"
+					BorderBrush="#FFF0F0F0" BorderThickness="0,1,0,0"
+					Background="#FFE7F2FF">
+					<Grid RowDefinitions="22,*">
+						<Border Background="#FFEEEEEE" BorderBrush="#FF828790" BorderThickness="1">
+							<Grid ColumnDefinitions="28,*,28">
+								<Button Name="previousExampleButton" Grid.Column="0" Content="&#x25C0;"
+									Padding="0" FontSize="10" Click="PreviousExample_Click" />
+								<TextBlock Grid.Column="1" Text="Examples"
+									HorizontalAlignment="Center" VerticalAlignment="Center" />
+								<Button Name="nextExampleButton" Grid.Column="2" Content="&#x25B6;"
+									Padding="0" FontSize="10" Click="NextExample_Click" />
+							</Grid>
+						</Border>
+						<TreeView Name="examplesTree" Grid.Row="1">
+							<TreeView.ItemTemplate>
+								<TreeDataTemplate DataType="{x:Type local:SampleEntry}" ItemsSource="{Binding Children}">
+									<TextBlock Text="{Binding Title}" />
+								</TreeDataTemplate>
+							</TreeView.ItemTemplate>
+						</TreeView>
+					</Grid>
+				</Border>
+
+				<GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+					Background="#FF88AEE0" />
+
+				<Border Grid.Row="2" Margin="4,0,4,4" BorderBrush="#FFF0F0F0"
+					BorderThickness="0,1,0,0" Background="#FFE7F2FF">
+					<Grid RowDefinitions="24,*">
+						<TextBlock Text="Diagram Properties" Margin="6,3" FontWeight="SemiBold" />
+						<ScrollViewer Grid.Row="1">
+							<u:PropertyGrid Name="diagramProperties"
+								PropertyDisplayType="DeclaredOnly"
+								PropertySortType="ByCategory"
+								ShowReadOnlyProperties="True" />
+						</ScrollViewer>
+					</Grid>
+				</Border>
+
+				<GridSplitter Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+					Background="#FF88AEE0" />
+
+				<Border Grid.Row="4" Margin="4,0,4,4" BorderBrush="#FFF0F0F0"
+					BorderThickness="0,1,0,0" Background="#FFE7F2FF">
+					<Grid RowDefinitions="24,*">
+						<TextBlock Text="Selected Object Properties" Margin="6,3" FontWeight="SemiBold" />
+						<ScrollViewer Grid.Row="1">
+							<u:PropertyGrid Name="selectedProperties"
+								PropertyDisplayType="DeclaredOnly"
+								PropertySortType="ByCategory"
+								ShowReadOnlyProperties="True" />
+						</ScrollViewer>
+					</Grid>
+				</Border>
+			</Grid>
+
+			<GridSplitter Grid.Column="1" Background="#FF88AEE0" />
+
+			<Grid Grid.Column="2" RowDefinitions="*,85">
+				<TabControl Name="mainTabs" Grid.Row="0" Margin="0,0,4,0"
+					TabStripPlacement="Bottom">
+					<TabItem Header="Diagram">
+						<Border Background="#FFCDDCF0">
+							<d:Ruler Name="diagramRuler">
+								<d:DiagramView Name="diagramView" />
+							</d:Ruler>
+						</Border>
+					</TabItem>
+					<TabItem Header="Code">
+						<Grid RowDefinitions="34,*">
+							<Grid ColumnDefinitions="Auto,120,*" Margin="4">
+								<TextBlock Text="Language:" VerticalAlignment="Center" Margin="4,0" />
+								<ComboBox Name="languageBox" Grid.Column="1" SelectedIndex="0">
+									<ComboBoxItem Content="C#" />
+									<ComboBoxItem Content="VB.NET" />
+								</ComboBox>
+								<Button Grid.Column="2" HorizontalAlignment="Right"
+									Content="Copy to Clipboard" Click="CopySource_Click" />
+							</Grid>
+							<TextBox Name="codeText" Grid.Row="1" IsReadOnly="True" AcceptsReturn="True"
+								FontFamily="Consolas" FontSize="13" TextWrapping="NoWrap"
+								ScrollViewer.HorizontalScrollBarVisibility="Auto"
+								ScrollViewer.VerticalScrollBarVisibility="Auto"
+								Background="#FFF0F8FF" />
+						</Grid>
+					</TabItem>
+				</TabControl>
+				<Border Grid.Row="1" Margin="0,4,4,4" Padding="6"
+					BorderBrush="#FFF0F0F0" BorderThickness="0,1,0,0"
+					Background="#FFE7F2FF">
+					<TextBlock Name="statusText" Text="Ready" VerticalAlignment="Center" />
+				</Border>
+			</Grid>
+		</Grid>
+	</Grid>
+</Window>
